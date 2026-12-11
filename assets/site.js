@@ -5,10 +5,27 @@
   const menuToggle = document.querySelector("[data-menu-toggle]");
   const mobile = window.matchMedia("(max-width: 760px)");
   const cover = document.getElementById("about");
-  const coverToggle = document.querySelector("[data-cover-toggle]");
   const coverCanvas = document.querySelector("[data-torus-cover]");
   const assetBase = document.currentScript?.src;
   const languageToggle = document.querySelector("[data-language-toggle]");
+  const musicFrame = document.querySelector("[data-music-player]");
+
+  if (musicFrame) {
+    window.addEventListener("load", () => {
+      const script = document.createElement("script");
+      script.src = "https://w.soundcloud.com/player/api.js";
+      script.addEventListener("load", () => {
+        const Widget = window.SC?.Widget;
+        if (!Widget) return;
+        const player = Widget(musicFrame);
+        player.bind(Widget.Events.FINISH, () => {
+          player.seekTo(0);
+          player.play();
+        });
+      }, { once: true });
+      document.head.append(script);
+    }, { once: true });
+  }
 
   const navigationSections = [...document.querySelectorAll("[data-nav-link], .header-contact")].map((link) => ({
     link,
@@ -144,16 +161,15 @@
     syncMenu();
   }
 
-  if (cover && coverToggle && coverCanvas && assetBase) {
+  if (cover && coverCanvas && assetBase) {
     const motionPreference = window.matchMedia("(prefers-reduced-motion: no-preference)");
     const minimumVisibleRatio = 0.16;
     let coverVisible = !("IntersectionObserver" in window);
-    let motionEnabled = true;
     let pageLoaded = document.readyState === "complete";
     let loadQueued = false;
     let coverRequested = false;
 
-    const canAnimate = () => motionPreference.matches && motionEnabled && coverVisible && !document.hidden;
+    const canAnimate = () => motionPreference.matches && coverVisible && !document.hidden;
 
     function loadCover() {
       loadQueued = false;
@@ -173,8 +189,6 @@
     const syncCoverMotion = () => {
       const rendered = coverCanvas.hasAttribute("data-rendered");
       const canRun = canAnimate();
-      coverToggle.hidden = !motionPreference.matches || !rendered;
-      coverToggle.setAttribute("aria-pressed", String(motionEnabled));
       cover.toggleAttribute("data-cover-running", canRun && rendered);
 
       if (!pageLoaded || !canRun || coverRequested || loadQueued) return;
@@ -182,11 +196,6 @@
       if ("requestIdleCallback" in window) window.requestIdleCallback(loadCover, { timeout: 800 });
       else window.setTimeout(loadCover, 120);
     };
-
-    coverToggle.addEventListener("click", () => {
-      motionEnabled = !motionEnabled;
-      syncCoverMotion();
-    });
 
     if ("IntersectionObserver" in window) {
       const coverObserver = new IntersectionObserver(([entry]) => {
