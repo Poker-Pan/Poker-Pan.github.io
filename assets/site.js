@@ -8,23 +8,39 @@
   const coverCanvas = document.querySelector("[data-torus-cover]");
   const assetBase = document.currentScript?.src;
   const languageToggle = document.querySelector("[data-language-toggle]");
-  const musicFrame = document.querySelector("[data-music-player]");
+  const music = document.querySelector("[data-background-music]");
+  const musicToggle = document.querySelector("[data-music-toggle]");
+  const musicStatus = document.querySelector("[data-music-status]");
 
-  if (musicFrame) {
-    window.addEventListener("load", () => {
-      const script = document.createElement("script");
-      script.src = "https://w.soundcloud.com/player/api.js";
-      script.addEventListener("load", () => {
-        const Widget = window.SC?.Widget;
-        if (!Widget) return;
-        const player = Widget(musicFrame);
-        player.bind(Widget.Events.FINISH, () => {
-          player.seekTo(0);
-          player.play();
-        });
-      }, { once: true });
-      document.head.append(script);
-    }, { once: true });
+  if (music && musicToggle && musicStatus) {
+    const syncMusicToggle = () => {
+      musicToggle.setAttribute("aria-pressed", String(!music.paused && !music.error));
+    };
+    const reportMusicError = () => {
+      musicToggle.setAttribute("aria-pressed", "false");
+      musicStatus.textContent = page.lang.startsWith("zh") ? "背景音乐暂时无法播放" : "Background music is temporarily unavailable.";
+      musicToggle.title = musicStatus.textContent;
+    };
+
+    music.addEventListener("play", syncMusicToggle);
+    music.addEventListener("pause", syncMusicToggle);
+    music.addEventListener("ended", syncMusicToggle);
+    music.addEventListener("error", reportMusicError);
+    musicToggle.addEventListener("click", () => {
+      if (!music.paused) {
+        music.pause();
+        return;
+      }
+
+      musicStatus.textContent = "";
+      musicToggle.removeAttribute("title");
+      if (music.error) music.load();
+      music.play().catch((error) => {
+        if (error.name !== "AbortError") reportMusicError();
+      });
+    });
+    syncMusicToggle();
+    musicToggle.hidden = false;
   }
 
   const navigationSections = [...document.querySelectorAll("[data-nav-link], .header-contact")].map((link) => ({
