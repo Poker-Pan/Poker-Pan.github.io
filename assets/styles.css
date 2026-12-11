@@ -772,21 +772,6 @@ html:has(.transport-preview[open]) { overflow: hidden; }
   font-variant-numeric: tabular-nums;
 }
 
-.visitor-privacy {
-  max-width: 65ch;
-  margin-block-start: 4px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.visitor-privacy > summary {
-  width: fit-content;
-  min-height: 44px;
-  padding-block: 11px;
-  color: var(--blue);
-  cursor: pointer;
-}
-
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
