@@ -739,12 +739,18 @@ html:has(.transport-preview[open]) { overflow: hidden; }
 }
 
 .footer-music {
-  max-width: 30rem;
-  margin-block-start: 20px;
+  max-width: 21rem;
+  margin-block-start: 16px;
 }
 
-.footer-music h3 { margin-block-end: 8px; font-size: 15px; }
-.footer-music iframe { display: block; width: 100%; border: 0; }
+.footer-music h3 { margin-block-end: 6px; color: var(--muted); font-size: 13px; }
+.footer-music iframe {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--parchment);
+}
 
 .footer-bottom {
   display: flex;
