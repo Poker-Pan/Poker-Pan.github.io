@@ -96,6 +96,7 @@
     const playbackKey = "academic-homepage-music";
     let hasPlayed = false;
     let pauseRequested = false;
+    let lastSaved = 0;
     const stopWaitingForClick = () => document.removeEventListener("click", playOnPageClick, true);
     const syncMusicToggle = () => {
       musicToggle.setAttribute("aria-pressed", String(!music.paused && !music.error));
@@ -128,12 +129,26 @@
       }
     }
 
+    function rememberPlayback() {
+      lastSaved = performance.now();
+      try {
+        sessionStorage.setItem(playbackKey, JSON.stringify({
+          language,
+          time: music.currentTime,
+          paused: music.paused && (pauseRequested || hasPlayed),
+        }));
+      } catch {
+        // The language button still preserves the live audio without storage.
+      }
+    }
+
     function startPlayback(playback) {
       if (playback) music.currentTime = playback.time;
       pauseRequested = playback?.paused === true;
       if (pauseRequested) {
         stopWaitingForClick();
         music.pause();
+        rememberPlayback();
         return;
       }
 
@@ -146,18 +161,27 @@
       hasPlayed = true;
       stopWaitingForClick();
       syncMusicToggle();
+      rememberPlayback();
     });
-    music.addEventListener("pause", syncMusicToggle);
+    music.addEventListener("pause", () => {
+      syncMusicToggle();
+      rememberPlayback();
+    });
+    music.addEventListener("timeupdate", () => {
+      if (!music.paused && performance.now() - lastSaved >= 1000) rememberPlayback();
+    });
     music.addEventListener("ended", syncMusicToggle);
     music.addEventListener("error", reportMusicError);
     page.addEventListener("academic:languagechange", () => {
       if (musicStatus.textContent) reportMusicError();
+      rememberPlayback();
     });
     musicToggle.addEventListener("click", () => {
       stopWaitingForClick();
       pauseRequested = !music.paused;
       if (pauseRequested) {
         music.pause();
+        rememberPlayback();
         return;
       }
 
@@ -166,17 +190,7 @@
       if (music.error) music.load();
       playMusic();
     });
-    window.addEventListener("pagehide", () => {
-      try {
-        sessionStorage.setItem(playbackKey, JSON.stringify({
-          language,
-          time: music.currentTime,
-          paused: music.paused && (pauseRequested || hasPlayed),
-        }));
-      } catch {
-        // The language button still preserves the live audio without storage.
-      }
-    });
+    window.addEventListener("pagehide", rememberPlayback);
     window.addEventListener("pageshow", (event) => {
       if (!event.persisted) return;
       const playback = takePlayback();
