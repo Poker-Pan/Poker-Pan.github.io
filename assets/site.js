@@ -11,6 +11,84 @@
   const music = document.querySelector("[data-background-music]");
   const musicToggle = document.querySelector("[data-music-toggle]");
   const musicStatus = document.querySelector("[data-music-status]");
+  const initialLanguage = page.lang === "zh-CN" ? "zh" : "en";
+  const otherLanguage = (lang) => lang === "en" ? "zh" : "en";
+  const initialUrl = new URL(window.location.href);
+  const filePreview = initialUrl.protocol === "file:";
+  let language = initialLanguage;
+
+  function homepageUrl(href) {
+    const url = new URL(href);
+    if (!filePreview) url.pathname = url.pathname.replace(/\/index\.html$/, "/");
+    url.hash = "";
+    url.search = "";
+    return url;
+  }
+
+  const homepages = languageToggle && {
+    [initialLanguage]: homepageUrl(initialUrl),
+    [otherLanguage(initialLanguage)]: homepageUrl(languageToggle.href),
+  };
+
+  // Relative resources keep the initial page's base when the history path changes.
+  // Resolve the audio source before starting playback so switching never reloads it.
+  if (homepages && !filePreview) {
+    for (const attr of ["href", "src"]) {
+      for (const element of document.querySelectorAll(`[${attr}]`)) {
+        const value = element.getAttribute(attr);
+        if (value && !value.startsWith("#") && !/^[a-z][a-z\d+.-]*:/i.test(value)) {
+          element.setAttribute(attr, new URL(value, initialUrl).href);
+        }
+      }
+    }
+  }
+
+  const chineseFields = {
+    "data-zh": "text", "data-zh-alt": "alt", "data-zh-content": "content",
+    "data-zh-href": "href", "data-zh-hreflang": "hreflang",
+    "data-zh-label": "aria-label", "data-zh-lang": "lang",
+  };
+  const translationSelector = initialLanguage === "zh" ? "[data-en]" :
+    Object.keys(chineseFields).map((name) => `[${name}]`).join(",");
+  const translations = [...document.querySelectorAll(translationSelector)].map((element) => {
+    const translated = initialLanguage === "zh" ? JSON.parse(element.getAttribute("data-en")) : {};
+    if (initialLanguage === "en") {
+      for (const [name, field] of Object.entries(chineseFields)) {
+        if (element.hasAttribute(name)) {
+          const target = field === "text" && element.localName === "meta" ? "content" : field;
+          translated[target] = element.getAttribute(name);
+        }
+      }
+    }
+
+    return [element, Object.entries(translated)
+      .filter(([field]) => element !== languageToggle || field !== "href")
+      .map(([field, value]) => [field, field === "text" ? element.textContent : element.getAttribute(field), value])];
+  });
+
+  function setLanguage(nextLanguage) {
+    if (nextLanguage === language) return;
+
+    for (const [element, values] of translations) {
+      for (const [field, original, translated] of values) {
+        const value = nextLanguage === initialLanguage ? original : translated;
+        if (field === "text") element.textContent = value;
+        else if (value === null) element.removeAttribute(field);
+        else element.setAttribute(field, field === "href" ? new URL(value, homepages[nextLanguage]).href : value);
+      }
+    }
+    language = nextLanguage;
+    page.lang = language === "zh" ? "zh-CN" : "en";
+    page.dispatchEvent(new Event("academic:languagechange"));
+  }
+
+  function languageAtLocation() {
+    if (filePreview) {
+      const lang = new URLSearchParams(window.location.search).get("lang");
+      return lang === "zh" || lang === "en" ? lang : initialLanguage;
+    }
+    return homepageUrl(window.location.href).pathname === homepages.zh.pathname ? "zh" : "en";
+  }
 
   if (music && musicToggle && musicStatus) {
     const syncMusicToggle = () => {
@@ -21,11 +99,19 @@
       musicStatus.textContent = page.lang.startsWith("zh") ? "背景音乐暂时无法播放" : "Background music is temporarily unavailable.";
       musicToggle.title = musicStatus.textContent;
     };
+    const playMusic = (autoplay = false) => {
+      music.play().catch((error) => {
+        if (error.name !== "AbortError" && !(autoplay && error.name === "NotAllowedError")) reportMusicError();
+      });
+    };
 
     music.addEventListener("play", syncMusicToggle);
     music.addEventListener("pause", syncMusicToggle);
     music.addEventListener("ended", syncMusicToggle);
     music.addEventListener("error", reportMusicError);
+    page.addEventListener("academic:languagechange", () => {
+      if (musicStatus.textContent) reportMusicError();
+    });
     musicToggle.addEventListener("click", () => {
       if (!music.paused) {
         music.pause();
@@ -35,22 +121,17 @@
       musicStatus.textContent = "";
       musicToggle.removeAttribute("title");
       if (music.error) music.load();
-      music.play().catch((error) => {
-        if (error.name !== "AbortError") reportMusicError();
-      });
+      playMusic();
     });
     syncMusicToggle();
     musicToggle.hidden = false;
+    playMusic(true);
   }
 
   const navigationSections = [...document.querySelectorAll("[data-nav-link], .header-contact")].map((link) => ({
     link,
     section: document.getElementById(link.hash.slice(1)),
   })).filter(({ section }) => section);
-  const languageDestination = languageToggle ? new URL(languageToggle.href) : null;
-  if (languageDestination && ["http:", "https:"].includes(languageDestination.protocol)) {
-    languageDestination.pathname = languageDestination.pathname.replace(/\/index\.html$/, "/");
-  }
   let nextFrame;
 
   function currentLocation() {
@@ -69,7 +150,8 @@
   }
 
   function syncLanguageLink(current, readingEdge) {
-    if (!languageDestination) return;
+    if (!homepages) return;
+    const languageDestination = new URL(homepages[otherLanguage(language)]);
 
     const section = current?.section ?? cover;
     const hash = window.location.hash;
@@ -109,10 +191,40 @@
     });
   }
 
-  languageToggle?.addEventListener("click", () => {
-    const { current, readingEdge } = currentLocation();
-    syncLanguageLink(current, readingEdge);
-  });
+  if (homepages && translations.length) {
+    setLanguage(languageAtLocation());
+    languageToggle.addEventListener("click", (event) => {
+      const { current, readingEdge } = currentLocation();
+      syncLanguageLink(current, readingEdge);
+      if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+      const nextLanguage = otherLanguage(language);
+      const destination = new URL(languageToggle.href);
+      const anchor = document.getElementById(destination.hash.slice(1));
+      const anchorTop = anchor?.getBoundingClientRect().top;
+      const historyUrl = filePreview ? new URL(window.location.href) : destination;
+      if (filePreview) {
+        historyUrl.searchParams.set("lang", nextLanguage);
+        historyUrl.hash = destination.hash;
+      }
+      try {
+        window.history.pushState(null, "", historyUrl);
+      } catch {
+        if (!filePreview) return;
+      }
+
+      event.preventDefault();
+      setLanguage(nextLanguage);
+      if (anchor) window.scrollBy(0, anchor.getBoundingClientRect().top - anchorTop);
+      const updated = currentLocation();
+      syncLanguageLink(updated.current, updated.readingEdge);
+      updateCurrentSection();
+    });
+    window.addEventListener("popstate", () => {
+      setLanguage(languageAtLocation());
+      updateCurrentSection();
+    });
+  }
 
   if (header && navigation && menuToggle) {
     const setMenuOpen = (open) => {
