@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jiangong Pan, lecturer and master’s supervisor at Xinjiang University. Research in optimal transport, scientific machine learning, and numerical methods for PDEs." data-zh="潘建攻，新疆大学讲师、硕士生导师。研究方向包括最优传输、科学机器学习和偏微分方程数值方法。">
+  <meta name="theme-color" content="#111113">
+  <meta name="visitor-counter-endpoint" content="https://academic-visitor-counter.academic-visitor-counter.workers.dev">
+  <title data-zh="潘建攻 | 个人学术主页">Jiangong Pan | Academic Homepage</title>
+  <link rel="canonical" href="https://poker-pan.github.io/" data-zh-href="https://poker-pan.github.io/zh/">
+  <link rel="alternate" hreflang="en" href="https://poker-pan.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://poker-pan.github.io/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://poker-pan.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US" data-zh="zh_CN">
+  <meta property="og:url" content="https://poker-pan.github.io/" data-zh="https://poker-pan.github.io/zh/">
+  <meta property="og:title" content="Jiangong Pan | Academic Homepage" data-zh="潘建攻 | 个人学术主页">
+  <meta property="og:description" content="Applied mathematics at Xinjiang University. Research in optimal transport, scientific machine learning, and numerical methods for PDEs." data-zh="潘建攻的个人学术主页。研究最优传输、科学机器学习和偏微分方程数值方法。">
+  <meta property="og:image" content="https://poker-pan.github.io/assets/torus-cover.webp">
+  <meta property="og:image:alt" content="Two Gaussian particle clouds at opposite ends of a blue torus" data-zh="蓝色环面相对两端的两个高斯点群">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script src="./assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-zh="跳至正文">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="#about" data-zh="潘建攻">Jiangong Pan</a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-navigation" aria-label="Toggle navigation" data-zh-label="切换导航菜单" hidden>
+        <span aria-hidden="true"></span>
+      </button>
+      <nav class="site-navigation" id="site-navigation" aria-label="Primary navigation" data-zh-label="主导航">
+        <a href="#research" data-nav-link data-zh="研究">Research</a>
+        <a href="#publications" data-nav-link data-zh="论文">Publications</a>
+        <a href="#teaching" data-nav-link data-zh="教学与报告">Teaching &amp; Talks</a>
+        <a href="#cv" data-nav-link data-zh="履历">CV</a>
+      </nav>
+      <div class="header-actions">
+        <a class="language-toggle" href="./zh/index.html" hreflang="zh-CN" lang="zh-CN" data-language-toggle data-zh-href="../index.html" data-zh-hreflang="en" data-zh-lang="en" aria-label="切换至中文" data-zh-label="Switch to English" data-zh="English">中文</a>
+        <a class="header-contact" href="#contact" data-zh="联系">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero" id="about" tabindex="-1" aria-labelledby="page-title">
+      <div class="hero-media" role="img" aria-label="Optimal transport between two Gaussian particle clouds centered at opposite points of the outer equator of a rotating torus" data-zh-label="旋转环面上的最优输运，两个高斯点群的中心位于外赤道上相隔 180 度的两点">
+        <canvas data-torus-cover aria-hidden="true"></canvas>
+        <img src="./assets/torus-cover.webp" width="1440" height="520" alt="" fetchpriority="high">
+      </div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1 id="page-title" data-zh="潘建攻">Jiangong Pan</h1>
+          <p class="alternate-name" lang="zh-CN" data-zh-lang="en" data-zh="Jiangong Pan">潘建攻</p>
+          <p class="hero-role" data-zh="新疆大学讲师、硕士生导师">Lecturer and master’s supervisor at Xinjiang University</p>
+          <p class="hero-summary" data-zh="我研究总质量可变的曲面最优传输，并发展求解偏微分方程的数值方法和学习算法。">I study optimal transport on surfaces when total mass can change and develop numerical and learning-based methods for partial differential equations.</p>
+          <div class="hero-actions">
+            <a class="hero-primary" href="#research">
+              <span data-zh="研究方向与代表作">Research &amp; selected papers</span>
+            </a>
+            <a class="hero-secondary" href="#supervision">
+              <span data-zh="硕士生指导">Master’s supervision</span><span class="arrow" aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <button class="cover-motion" type="button" data-cover-toggle aria-label="Torus transport animation" data-zh-label="环面输运动画" aria-pressed="true" hidden>
+        <span aria-hidden="true"></span>
+      </button>
+    </section>
+
+    <section class="research section" id="research" tabindex="-1" aria-labelledby="research-title">
+      <div class="container">
+        <div class="section-heading section-heading-links">
+          <h2 id="research-title" data-zh="研究方向与代表作">Research &amp; selected papers</h2>
+          <a class="text-link" href="#publications"><span data-zh="全部论文">All publications</span> <span class="arrow" aria-hidden="true">↓</span></a>
+        </div>
+        <ul class="research-topics" role="list">
+          <li>
+            <div>
+              <h3 data-zh="最优传输">Optimal transport</h3>
+              <p data-zh="建立非平衡最优传输模型，计算曲面和点云上质量总量可变的传输过程。">Unbalanced transport models and algorithms for distributions on surfaces and point clouds.</p>
+            </div>
+            <div class="research-paper">
+              <a class="text-link" href="#paper-point-cloud"><span data-zh="点云上的非平衡最优传输">Unbalanced transport on point clouds</span> <span class="arrow" aria-hidden="true">↓</span></a>
+              <p data-zh="用切向径向基函数直接在点云上求解传输计算中的泊松方程。">Uses tangent radial basis functions to solve the Poisson equation for the transport calculation directly on a point cloud.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3 data-zh="科学机器学习">Scientific machine learning</h3>
+              <p data-zh="用物理信息神经网络求解高维偏微分方程，并研究动态最优传输的深度学习算法。">Physics-informed neural networks for high-dimensional PDEs and neural methods for dynamic transport.</p>
+            </div>
+            <div class="research-paper">
+              <a class="text-link" href="#paper-dynamic-transport"><span data-zh="高维动态传输的神经网络方法">Neural transport in high dimensions</span> <span class="arrow" aria-hidden="true">↓</span></a>
+              <p data-zh="用神经网络同时表示速度场和质量源项，求解高维动态非平衡最优传输。">Models the velocity field and mass source term with a neural network to solve high-dimensional dynamic unbalanced transport problems.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3 data-zh="曲面几何与偏微分方程">Geometry and PDEs</h3>
+              <p data-zh="发展曲面演化、均匀参数化和曲面 Navier–Stokes 方程的数值方法。">Numerical methods for evolving surfaces, uniform parametrization, and surface Navier–Stokes equations.</p>
+            </div>
+            <div class="research-paper">
+              <a class="text-link" href="#paper-surface-parametrization"><span data-zh="曲面均匀参数化">Uniform surface parametrization</span> <span class="arrow" aria-hidden="true">↓</span></a>
+              <p data-zh="用 Fokker–Planck 方程构造切向速度，减少曲面演化时的采样点聚集。">Uses a Fokker–Planck equation to define a tangential velocity that reduces point clustering on evolving surfaces.</p>
+            </div>
+          </li>
+        </ul>
+        <figure class="research-example" aria-labelledby="transport-example-title">
+          <h3 id="transport-example-title" data-zh="球面上的非平衡最优传输">Unbalanced transport on a sphere</h3>
+          <p class="research-example-intro" data-zh="在这个独立计算的解析算例中，点质量沿球面从左向右移动，质量从 1.00 增至 1.50。">In this independently computed closed-form example, a point moves from left to right along the sphere as its mass increases from 1.00 to 1.50.</p>
+          <ol class="transport-frames" role="list">
+            <li>
+              <a class="transport-image" href="./assets/transport-start.webp" data-transport-image aria-label="Enlarge the start frame" data-zh-label="查看起点大图" aria-describedby="transport-start-description">
+                <img id="transport-start-description" src="./assets/transport-start.webp" width="480" height="360" loading="lazy" decoding="async" alt="The blue dot is on the left side of the sphere." data-zh-alt="蓝点位于球面左侧。">
+                <span class="transport-enlarge" aria-hidden="true">↗</span>
+              </a>
+              <p><span data-zh="起点">Start</span><span class="transport-time"><span>t = 0</span><span aria-hidden="true"> · </span><span>m = 1.00</span></span></p>
+            </li>
+            <li>
+              <a class="transport-image" href="./assets/transport-midpoint.webp" data-transport-image aria-label="Enlarge the midpoint frame" data-zh-label="查看中间时刻大图" aria-describedby="transport-midpoint-description">
+                <img id="transport-midpoint-description" src="./assets/transport-midpoint.webp" width="480" height="360" loading="lazy" decoding="async" alt="The blue dot is near the center of the view." data-zh-alt="蓝点移至画面中央附近。">
+                <span class="transport-enlarge" aria-hidden="true">↗</span>
+              </a>
+              <p><span data-zh="中间时刻">Midpoint</span><span class="transport-time"><span>t = 0.5</span><span aria-hidden="true"> · </span><span>m = 1.08</span></span></p>
+            </li>
+            <li>
+              <a class="transport-image" href="./assets/transport-end.webp" data-transport-image aria-label="Enlarge the end frame" data-zh-label="查看终点大图" aria-describedby="transport-end-description">
+                <img id="transport-end-description" src="./assets/transport-end.webp" width="480" height="360" loading="lazy" decoding="async" alt="The larger blue dot is on the right side of the sphere." data-zh-alt="变大的蓝点位于球面右侧。">
+                <span class="transport-enlarge" aria-hidden="true">↗</span>
+              </a>
+              <p><span data-zh="终点">End</span><span class="transport-time"><span>t = 1</span><span aria-hidden="true"> · </span><span>m = 1.50</span></span></p>
+            </li>
+          </ol>
+          <figcaption>
+            <p data-zh="圆点面积与质量 m 成正比。">The marker area is proportional to its mass m.</p>
+            <div class="figure-links">
+              <a class="text-link" href="#paper-point-cloud"><span data-zh="相关论文与代码">Related paper and code</span> <span class="arrow" aria-hidden="true">↓</span></a>
+              <a class="text-link" href="https://arxiv.org/html/2412.14746v2#S5.SS3.F1"><span data-zh="论文中的点云数值实验">Point-cloud experiments in the paper</span> <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </figcaption>
+        </figure>
+        <dialog class="transport-preview" aria-labelledby="transport-preview-title">
+          <div class="transport-preview-header">
+            <h3 id="transport-preview-title" data-zh="球面传输大图">Sphere transport preview</h3>
+            <form method="dialog">
+              <button class="transport-preview-close" type="submit" autofocus data-zh="关闭">Close</button>
+            </form>
+          </div>
+          <img src="./assets/transport-start.webp" width="480" height="360" loading="lazy" alt="">
+          <p class="transport-preview-caption"></p>
+        </dialog>
+        <section class="research-subsection" id="projects" tabindex="-1" aria-labelledby="projects-title">
+          <h3 id="projects-title" data-zh="主持项目">Projects as principal investigator</h3>
+          <p>X</p>
+        </section>
+        <section class="research-subsection" id="supervision" tabindex="-1" aria-labelledby="student-inquiries-title">
+          <h3 id="student-inquiries-title" data-zh="硕士生指导">Master’s supervision</h3>
+          <div>
+            <p data-zh="如果你对最优传输、科学机器学习或偏微分方程数值方法感兴趣，欢迎邮件咨询。初次联系时，可以附上简历，并简要说明相关课程、项目经历和感兴趣的研究问题。招生安排以学院公告为准。">If you are interested in optimal transport, scientific machine learning, or numerical methods for PDEs, feel free to email me with a CV and a short note on relevant coursework, projects, and research interests. See the college’s announcements for admissions details.</p>
+            <div class="student-links">
+              <a class="text-link" href="mailto:mathpjg@xju.edu.cn"><span data-zh="新疆大学邮箱">University email</span> <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://math.xju.edu.cn/yjsjy/yjsjw.htm"><span data-zh="学院研究生公告">Graduate announcements</span> <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="publications section" id="publications" tabindex="-1" aria-labelledby="publications-title">
+      <div class="container">
+        <div class="section-heading section-heading-links">
+          <h2 id="publications-title" data-zh="全部论文">All publications</h2>
+          <a class="text-link" href="https://scholar.google.com/citations?user=HIwEIoUAAAAJ">Google Scholar <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="publication-list">
+          <div class="publication-year">
+            <h3 class="paper-year"><time datetime="2026">2026</time></h3>
+            <ol class="paper-list" role="list">
+              <li class="paper" id="paper-hfanet" tabindex="-1">
+                <div>
+                  <h4 id="hfanet-title" lang="en">HFANet: A High-Frequency Awareness Network for infrared small target detection</h4>
+                  <p class="paper-authors">Y. Tan, <strong>J. Pan</strong>, X. Feng</p>
+                  <p class="paper-venue"><cite lang="en">Infrared Physics &amp; Technology</cite> 157, 106704</p>
+                </div>
+                <div class="paper-links">
+                  <a class="text-link" href="https://www.sciencedirect.com/science/article/pii/S1350449526003397" aria-labelledby="hfanet-journal hfanet-title"><span id="hfanet-journal" data-zh="期刊">Journal</span> <span class="arrow" aria-hidden="true">↗</span></a>
+                </div>
+              </li>
+              <li class="paper" id="paper-dynamic-transport" tabindex="-1">
+                <div>
+                  <h4 id="dynamic-transport-title" lang="en">A Neural Network Framework for High-Dimensional Dynamic Unbalanced Optimal Transport</h4>
+                  <p class="paper-authors">W. Wan, <strong>J. Pan</strong>, Y. Zhang, C. Bao, Z. Shi</p>
+                  <p class="paper-venue"><cite lang="en">CSIAM Transactions on Applied Mathematics</cite> 7(4), 754–775</p>
+                </div>
+                <div class="paper-links">
+                  <a class="text-link" href="https://doi.org/10.4208/csiam-am.SO-2025-0009" aria-labelledby="dynamic-transport-journal dynamic-transport-title"><span id="dynamic-transport-journal" data-zh="期刊">Journal</span> <span class="arrow" aria-hidden="true">↗</span></a>
+                  <a class="text-link" href="https://arxiv.org/abs/2409.13188" aria-labelledby="dynamic-transport-preprint dynamic-transport-title"><span id="dynamic-transport-preprint">arXiv</span> <span class="arrow" aria-hidden="true">↗</span></a>
+                </div>
+              </li>
+              <li class="paper" id="paper-surface-parametrization" tabindex="-1">
+                <div>
+                  <h4 id="surface-parametrization-title" lang="en">When surface evolution meets Fokker-Planck equation: A novel tangential velocity model for uniform parametrization</h4>
+                  <p class="paper-authors"><strong>J. Pan</strong>, G. Dong, H. Guo, Z. Shi</p>
+                  <p class="paper-venue"><cite lang="en">Journal of Computational Physics</cite> 549, 114604</p>
+                </div>
+                <div class="paper-links">
+                  <a class="text-link" href="https://www.sciencedirect.com/science/article/pii/S0021999125008861" aria-labelledby="surface-parametrization-journal surface-parametrization-title"><span id="surface-parametrization-journal" data-zh="期刊">Journal</span> <span class="arrow" aria-hidden="true">↗</span></a>
+                  <a class="text-link" href="https://arxiv.org/abs/2508.02676" aria-labelledby="surface-parametrization-preprint surface-parametrization-title"><span id="surface-parametrization-preprint">arXiv</span> <span class="arrow" aria-hidden="true">↗</span></a>
+                  <a class="text-link" href="https://github.com/Poker-Pan/EMSL-SE" aria-labelledby="surface-parametrization-code surface-parametrization-title"><span id="surface-parametrization-code" data-zh="代码">Code</span> <span class="arrow" aria-hidden="true">↗</span></a>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <details class="section-disclosure">
+            <summary>
+              <span class="disclosure-expand" data-zh="展开较早论文">Show earlier publications</span>
+              <span class="disclosure-collapse" data-zh="收起较早论文">Hide earlier publications</span>
+            </summary>
+            <div class="publication-year">
+              <h3 class="paper-year"><time datetime="2025">2025</time></h3>
+              <ol class="paper-list" role="list">
+                <li class="paper" id="paper-neural-surface-transport" tabindex="-1">
+                  <div>
+                    <h4 id="neural-surface-transport-title" lang="en">A network based approach for unbalanced optimal transport on surfaces</h4>
+                    <p class="paper-authors"><strong>J. Pan</strong>, W. Wan, Y. Zhang, C. Bao, Z. Shi</p>
+                    <p class="paper-venue"><cite lang="en">Communications in Computational Physics</cite> 38(3), 661–683</p>
+                  </div>
+                  <div class="paper-links">
+                    <a class="text-link" href="https://doi.org/10.4208/cicp.OA-2024-0173" aria-labelledby="neural-surface-transport-journal neural-surface-transport-title"><span id="neural-surface-transport-journal" data-zh="期刊">Journal</span> <span class="arrow" aria-hidden="true">↗</span></a>
+                    <a class="text-link" href="https://arxiv.org/abs/2407.21346" aria-labelledby="neural-surface-transport-preprint neural-surface-transport-title"><span id="neural-surface-transport-preprint">arXiv</span> <span class="arrow" aria-hidden="true">↗</span></a>
+                    <a class="text-link" href="https://github.com/Poker-Pan/NN-MUOT" aria-labelledby="neural-surface-transport-code neural-surface-transport-title"><span id="neural-surface-transport-code" data-zh="代码">Code</span> <span class="arrow" aria-hidden="true">↗</span></a>
+                  </div>
+                </li>
+                <li class="paper" id="paper-point-cloud" tabindex="-1">
+                  <div>
+                    <h4 id="point-cloud-transport-title" lang="en">Solving Unbalanced Optimal Transport on Point Cloud by Tangent Radial Basis Function Method</h4>
+                    <p class="paper-authors"><strong>J. Pan</strong>, W. Wan, C. Bao, Z. Shi</p>
+                    <p class="paper-venue"><cite lang="en">Computers &amp; Mathematics with Applications</cite> 195, 161–176</p>
+                  </div>
+                  <div class="paper-links">
+                    <a class="text-link" href="https://www.sciencedirect.com/science/article/pii/S0898122125003050" aria-labelledby="point-cloud-transport-journal point-cloud-transport-title"><span id="point-cloud-transport-journal" data-zh="期刊">Journal</span> <span class="arrow" aria-hidden="true">↗</span></a>
+                    <a class="text-link" href="https://arxiv.org/abs/2412.14746" aria-labelledby="point-cloud-transport-preprint point-cloud-transport-title"><span id="point-cloud-transport-preprint">arXiv</span> <span class="arrow" aria-hidden="true">↗</span></a>
+                    <a class="text-link" href="https://github.com/Poker-Pan/ADMM-TRBF-SUOT" aria-labelledby="point-cloud-transport-code point-cloud-transport-title"><span id="point-cloud-transport-code" data-zh="代码">Code</span> <span class="arrow" aria-hidden="true">↗</span></a>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            <div class="publication-year">
+              <h3 class="paper-year"><time datetime="2023">2023</time></h3>
+              <ol class="paper-list" role="list">
+                <li class="paper" id="paper-convection-pinn" tabindex="-1">
+                  <div>
+                    <h4 id="convection-pinn-title" lang="en">A high resolution physics-informed neural networks for high-dimensional convection–diffusion–reaction equations</h4>
+                    <p class="paper-authors"><strong>J. Pan</strong>, X. Xiao, L. Guo, X. Feng</p>
+                    <p class="paper-venue"><cite lang="en">Applied Soft Computing</cite> 148, 110872</p>
+                  </div>
+                  <div class="paper-links">
+                    <a class="text-link" href="https://www.sciencedirect.com/science/article/pii/S1568494623008906" aria-labelledby="convection-pinn-journal convection-pinn-title"><span id="convection-pinn-journal" data-zh="期刊">Journal</span> <span class="arrow" aria-hidden="true">↗</span></a>
+                    <a class="text-link" href="https://github.com/Poker-Pan/PINN-CDREs" aria-labelledby="convection-pinn-code convection-pinn-title"><span id="convection-pinn-code" data-zh="代码">Code</span> <span class="arrow" aria-hidden="true">↗</span></a>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            <div class="publication-year">
+              <h3 class="paper-year"><time datetime="2022">2022</time></h3>
+              <ol class="paper-list" role="list">
+                <li class="paper" id="paper-rpinn" tabindex="-1">
+                  <div>
+                    <h4 id="rpinn-title" lang="en">RPINNs: Rectified-physics informed neural networks for solving stationary partial differential equations</h4>
+                    <p class="paper-authors">P. Peng, <strong>J. Pan</strong>, H. Xu, X. Feng</p>
+                    <p class="paper-venue"><cite lang="en">Computers &amp; Fluids</cite> 245, 105583</p>
+                  </div>
+                  <div class="paper-links">
+                    <a class="text-link" href="https://www.sciencedirect.com/science/article/pii/S0045793022001955" aria-labelledby="rpinn-journal rpinn-title"><span id="rpinn-journal" data-zh="期刊">Journal</span> <span class="arrow" aria-hidden="true">↗</span></a>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            <div class="publication-year">
+              <h3 class="paper-year"><time datetime="2021">2021</time></h3>
+              <ol class="paper-list" role="list">
+                <li class="paper" id="paper-velocity-correction" tabindex="-1">
+                  <div>
+                    <h4 id="velocity-correction-title" lang="en">Effective velocity-correction projection methods for unsteady incompressible natural convection equations</h4>
+                    <p class="paper-authors"><strong>J. Pan</strong>, H. Su, X. Feng</p>
+                    <p class="paper-venue"><cite lang="en">International Communications in Heat and Mass Transfer</cite> 121, 104860</p>
+                  </div>
+                  <div class="paper-links">
+                    <a class="text-link" href="https://www.sciencedirect.com/science/article/pii/S0735193320303882" aria-labelledby="velocity-correction-journal velocity-correction-title"><span id="velocity-correction-journal" data-zh="期刊">Journal</span> <span class="arrow" aria-hidden="true">↗</span></a>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            <div class="publication-year">
+              <h3 class="paper-year"><time datetime="2017">2017</time></h3>
+              <ol class="paper-list" role="list">
+                <li class="paper" id="paper-finite-element" tabindex="-1">
+                  <div>
+                    <h4 id="finite-element-title" lang="en">Two-level stabilized nonconforming finite element algorithms for the conduction–convection equations</h4>
+                    <p class="paper-authors"><strong>J. Pan</strong>, R. Zhang, F. Yang, H. Su</p>
+                    <p class="paper-venue"><cite lang="en">Numerical Heat Transfer, Part B: Fundamentals</cite> 72(2), 152–169</p>
+                  </div>
+                  <div class="paper-links">
+                    <a class="text-link" href="https://www.tandfonline.com/doi/full/10.1080/10407790.2017.1358983" aria-labelledby="finite-element-journal finite-element-title"><span id="finite-element-journal" data-zh="期刊">Journal</span> <span class="arrow" aria-hidden="true">↗</span></a>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="teaching section" id="teaching" tabindex="-1" aria-labelledby="teaching-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="teaching-title" data-zh="教学与报告">Teaching and talks</h2>
+          <p data-zh="新疆大学数学与系统科学学院">College of Mathematics and System Sciences, Xinjiang University</p>
+        </div>
+        <article class="course" id="machine-learning" tabindex="-1">
+          <h3 data-zh="机器学习">Machine Learning</h3>
+          <p data-zh="研究生课程 · 2026 年春季、秋季">Graduate course · Spring and Autumn 2026</p>
+          <p data-zh="在读学生可发邮件询问课程大纲、课件及作业安排。下列公开资料可用于自学回归、分类和模型评估。">Enrolled students can email me for the syllabus, lecture materials, and assignment information. The public references below cover regression, classification, and model evaluation for independent study.</p>
+          <div class="course-links">
+            <a class="text-link" href="mailto:mathpjg@xju.edu.cn"><span data-zh="课程资料咨询">Ask about course materials</span> <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://www.statlearning.com/"><span data-zh="《统计学习导论》开放教材">An Introduction to Statistical Learning</span> <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://scikit-learn.org/stable/modules/model_evaluation.html"><span data-zh="scikit-learn 模型评估指南">scikit-learn model evaluation guide</span> <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <details class="section-disclosure">
+          <summary>
+            <span class="disclosure-expand" data-zh="展开报告记录">Show academic talks</span>
+            <span class="disclosure-collapse" data-zh="收起报告记录">Hide academic talks</span>
+          </summary>
+          <section class="talks" id="talks" tabindex="-1" aria-labelledby="talks-title">
+            <h3 id="talks-title" data-zh="学术报告">Academic talks</h3>
+            <ol class="talk-list" role="list">
+              <li id="talk-2026-1" tabindex="-1">
+                <h4 data-zh="曲面均匀参数化的 Fokker–Planck 切向速度模型">A Fokker–Planck tangential velocity model for uniform surface parametrization</h4>
+                <p data-zh="新疆数学博士论坛 · 新疆工程学院 · 2026 年 6 月 5 日">Xinjiang Mathematics Doctoral Forum · Xinjiang Institute of Engineering · 5 Jun 2026</p>
+                <p data-zh="报告介绍在平均曲率流等曲面演化模拟中，用无网格方法减少采样点聚集。">The talk shows how a meshless method reduces point clustering in surface evolution simulations, including mean curvature flow.</p>
+                <a class="text-link" href="#paper-surface-parametrization" aria-label="Related paper on uniform surface parametrization" data-zh-label="相关论文（曲面均匀参数化）"><span data-zh="相关论文">Related paper</span> <span class="arrow" aria-hidden="true">↑</span></a>
+              </li>
+              <li>
+                <h4 data-zh="用切向径向基函数方法求解点云上的非平衡最优传输">Solving unbalanced optimal transport on point clouds with tangent radial basis functions</h4>
+                <p id="talk-2025-3" tabindex="-1" data-zh="国际华人统计学会中国会议 · 珠海 · 2025 年 6 月 29 日">International Chinese Statistical Association China Conference · Zhuhai · 29 Jun 2025</p>
+                <p id="talk-2025-2" tabindex="-1" data-zh="清华大学 · 北京 · 2025 年 4 月 12 日">Tsinghua University · Beijing · 12 Apr 2025</p>
+                <p data-zh="报告介绍结合交替方向乘子法与切向径向基函数的算法，并展示不同几何形状和拓扑下的点云实验。">The talk combines an alternating-direction method of multipliers with tangent radial basis functions and presents experiments on point clouds of different shapes and topologies.</p>
+                <div class="talk-links">
+                  <a class="text-link" href="#paper-point-cloud" aria-label="Related paper on unbalanced transport on point clouds" data-zh-label="相关论文（点云上的非平衡最优传输）"><span data-zh="相关论文">Related paper</span> <span class="arrow" aria-hidden="true">↑</span></a>
+                  <a class="text-link" href="https://icsa.bnu.edu.cn/download2025/ICSA_China_2025_Program_Book.pdf#page=63"><span data-zh="珠海会议官方议程（PDF）">Zhuhai conference program (PDF)</span> <span class="arrow" aria-hidden="true">↗</span></a>
+                </div>
+              </li>
+              <li id="talk-2025-1" tabindex="-1">
+                <h4 data-zh="曲面上非平衡最优传输的神经网络方法">A neural network approach to unbalanced optimal transport on surfaces</h4>
+                <p data-zh="复旦大学数学科学学院 · 上海 · 2025 年 4 月 3 日">School of Mathematical Sciences, Fudan University · Shanghai · 3 Apr 2025</p>
+                <p data-zh="报告将曲面传输问题改写为哈密顿系统，并展示神经网络方法在含噪声点云上的实验。">The talk reformulates the surface transport problem as a Hamiltonian system and tests the neural network method on noisy point clouds.</p>
+                <a class="text-link" href="#paper-neural-surface-transport" aria-label="Related paper on a neural approach to unbalanced surface transport" data-zh-label="相关论文（曲面上非平衡最优传输的神经网络方法）"><span data-zh="相关论文">Related paper</span> <span class="arrow" aria-hidden="true">↑</span></a>
+              </li>
+            </ol>
+          </section>
+        </details>
+      </div>
+    </section>
+
+    <section class="cv section" id="cv" tabindex="-1" aria-labelledby="cv-title">
+      <div class="container">
+        <div class="section-heading section-heading-links">
+          <h2 id="cv-title" data-zh="学术履历">Academic background</h2>
+          <div class="cv-links">
+            <a class="text-link" href="./assets/jiangong-pan-cv-summary.pdf" download><span data-zh="下载履历摘要（英文 PDF）">Download CV summary (PDF)</span> <span class="arrow" aria-hidden="true">↓</span></a>
+            <a class="text-link" href="https://math.xju.edu.cn/info/1152/2849.htm" hreflang="zh-CN"><span data-zh="学院教师主页">Faculty profile (Chinese)</span> <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="cv-grid">
+          <img class="cv-portrait" src="./assets/portrait.webp" width="960" height="960" alt="Jiangong Pan · 潘建攻" loading="lazy" decoding="async">
+          <ol class="timeline" role="list">
+            <li>
+              <p class="timeline-date" data-zh="2026 年 1 月至今">Jan 2026–present</p>
+              <div>
+                <h3 data-zh="讲师、硕士生导师">Lecturer &amp; Master’s Supervisor</h3>
+                <p data-zh="新疆大学数学与系统科学学院">College of Mathematics and System Sciences, Xinjiang University</p>
+              </div>
+            </li>
+            <li>
+              <p class="timeline-date" data-zh="2021 年 9 月至 2025 年 12 月">Sep 2021–Dec 2025</p>
+              <div>
+                <h3 data-zh="数学博士">Ph.D. in Mathematics</h3>
+                <p data-zh="清华大学数学科学系 · 导师：史作强教授">Department of Mathematical Sciences, Tsinghua University · Advisor: Prof. Zuoqiang Shi</p>
+              </div>
+            </li>
+            <li>
+              <p class="timeline-date" data-zh="2018 年 9 月至 2021 年 7 月">Sep 2018–Jul 2021</p>
+              <div>
+                <h3 data-zh="数学硕士">M.S. in Mathematics</h3>
+                <p data-zh="新疆大学数学与系统科学学院">College of Mathematics and System Sciences, Xinjiang University</p>
+              </div>
+            </li>
+            <li>
+              <p class="timeline-date" data-zh="2014 年 9 月至 2018 年 7 月">Sep 2014–Jul 2018</p>
+              <div>
+                <h3 data-zh="数学学士">B.S. in Mathematics</h3>
+                <p data-zh="新疆大学数学与系统科学学院">College of Mathematics and System Sciences, Xinjiang University</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact" tabindex="-1">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h2 data-zh="联系">Contact</h2>
+          <a class="text-link footer-email" href="mailto:mathpjg@gmail.com">mathpjg@gmail.com <span class="arrow" aria-hidden="true">↗</span></a>
+          <p><a class="text-link" href="mailto:mathpjg@xju.edu.cn" aria-label="University email, mathpjg@xju.edu.cn" data-zh-label="新疆大学邮箱 mathpjg@xju.edu.cn">mathpjg@xju.edu.cn <span class="arrow" aria-hidden="true">↗</span></a></p>
+          <p data-zh="新疆大学 · 中国乌鲁木齐">Xinjiang University · Urumqi, China</p>
+        </div>
+        <nav class="profile-links" aria-label="Academic profiles" data-zh-label="学术平台">
+          <a href="https://scholar.google.com/citations?user=HIwEIoUAAAAJ">Google Scholar <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://orcid.org/0000-0002-5584-5348">ORCID <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://www.researchgate.net/profile/Jiangong-Pan">ResearchGate <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://github.com/Poker-Pan">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+      <section class="footer-traffic" aria-label="Visitor statistics" data-zh-label="访问统计" data-visitor-counts hidden>
+        <dl class="visitor-counts">
+          <div>
+            <dt data-zh="累计访问量">Total visits</dt>
+            <dd data-visitor-total>—</dd>
+          </div>
+          <div>
+            <dt data-zh="今日访问量">Visits today</dt>
+            <dd data-visitor-today>—</dd>
+          </div>
+        </dl>
+        <p class="visitor-status" role="status" data-visitor-status></p>
+      </section>
+      <details class="visitor-privacy" data-visitor-privacy hidden>
+        <summary data-zh="访问统计说明">About visitor statistics</summary>
+        <p data-zh="本站通过 Cloudflare 统计访问。按北京时间，每个 IP 每天计一次，累计值为每日计数之和。统计数据库使用 IP 哈希去重，每日清理前天及更早的哈希，并保留每日和累计汇总。">This site uses Cloudflare to count one visit per IP address per day in Beijing time. The total adds the daily counts. The statistics database uses IP hashes to deduplicate visits. A daily cleanup removes hashes older than yesterday and retains the daily and cumulative totals.</p>
+      </details>
+      <div class="footer-bottom">
+        <p data-zh="© 2026 潘建攻">© 2026 Jiangong Pan</p>
+        <a href="#about"><span data-zh="返回顶部">Back to top</span> <span class="arrow" aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
