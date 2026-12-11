@@ -91,21 +91,31 @@
   }
 
   if (music && musicToggle && musicStatus) {
+    const stopWaitingForClick = () => document.removeEventListener("click", playOnFirstClick, true);
     const syncMusicToggle = () => {
       musicToggle.setAttribute("aria-pressed", String(!music.paused && !music.error));
     };
     const reportMusicError = () => {
+      stopWaitingForClick();
       musicToggle.setAttribute("aria-pressed", "false");
       musicStatus.textContent = page.lang.startsWith("zh") ? "背景音乐暂时无法播放" : "Background music is temporarily unavailable.";
       musicToggle.title = musicStatus.textContent;
     };
-    const playMusic = (autoplay = false) => {
+    const playMusic = (automatic = false) => {
       music.play().catch((error) => {
-        if (error.name !== "AbortError" && !(autoplay && error.name === "NotAllowedError")) reportMusicError();
+        if (error.name !== "AbortError" && !(automatic && error.name === "NotAllowedError")) reportMusicError();
       });
     };
+    function playOnFirstClick(event) {
+      if (!event.isTrusted) return;
+      stopWaitingForClick();
+      if (music.paused && !musicToggle.contains(event.target)) playMusic(true);
+    }
 
-    music.addEventListener("play", syncMusicToggle);
+    music.addEventListener("play", () => {
+      stopWaitingForClick();
+      syncMusicToggle();
+    });
     music.addEventListener("pause", syncMusicToggle);
     music.addEventListener("ended", syncMusicToggle);
     music.addEventListener("error", reportMusicError);
@@ -113,6 +123,7 @@
       if (musicStatus.textContent) reportMusicError();
     });
     musicToggle.addEventListener("click", () => {
+      stopWaitingForClick();
       if (!music.paused) {
         music.pause();
         return;
@@ -125,6 +136,8 @@
     });
     syncMusicToggle();
     musicToggle.hidden = false;
+    // Catch a click even if the initial autoplay promise has not settled yet.
+    document.addEventListener("click", playOnFirstClick, true);
     playMusic(true);
   }
 
