@@ -250,14 +250,6 @@
   window.addEventListener("pageshow", revealCurrentDisclosureTarget);
   revealCurrentDisclosureTarget();
 
-  const visitorCounts = document.querySelector("[data-visitor-counts]");
-  const counterEndpoint = document.querySelector('meta[name="visitor-counter-endpoint"]')?.content.trim();
-  if (visitorCounts && counterEndpoint && ["http:", "https:"].includes(window.location.protocol)) {
-    import("./visitor-counter.mjs").then(({ mountVisitorCounter }) => {
-      mountVisitorCounter({ root: page, endpoint: counterEndpoint, recordOnMount: true });
-    }).catch(() => { visitorCounts.hidden = true; });
-  }
-
   page.setAttribute("data-enhanced", "");
   window.addEventListener("scroll", updateCurrentSection, { passive: true });
   window.addEventListener("resize", updateCurrentSection);
