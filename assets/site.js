@@ -90,8 +90,13 @@
     return homepageUrl(window.location.href).pathname === homepages.zh.pathname ? "zh" : "en";
   }
 
+  if (homepages && translations.length) setLanguage(languageAtLocation());
+
   if (music && musicToggle && musicStatus) {
-    const stopWaitingForClick = () => document.removeEventListener("click", playOnFirstClick, true);
+    const playbackKey = "academic-homepage-music";
+    let hasPlayed = false;
+    let pauseRequested = false;
+    const stopWaitingForClick = () => document.removeEventListener("click", playOnPageClick, true);
     const syncMusicToggle = () => {
       musicToggle.setAttribute("aria-pressed", String(!music.paused && !music.error));
     };
@@ -106,13 +111,39 @@
         if (error.name !== "AbortError" && !(automatic && error.name === "NotAllowedError")) reportMusicError();
       });
     };
-    function playOnFirstClick(event) {
+    function playOnPageClick(event) {
       if (!event.isTrusted) return;
-      stopWaitingForClick();
       if (music.paused && !musicToggle.contains(event.target)) playMusic(true);
     }
 
+    function takePlayback() {
+      try {
+        const playback = JSON.parse(sessionStorage.getItem(playbackKey));
+        sessionStorage.removeItem(playbackKey);
+        if (playback?.language === otherLanguage(language) && Number.isFinite(playback.time) && playback.time >= 0) {
+          return playback;
+        }
+      } catch {
+        // Browsers may disable session storage in local previews or embedded pages.
+      }
+    }
+
+    function startPlayback(playback) {
+      if (playback) music.currentTime = playback.time;
+      pauseRequested = playback?.paused === true;
+      if (pauseRequested) {
+        stopWaitingForClick();
+        music.pause();
+        return;
+      }
+
+      // Keep waiting if the browser declines a click as well as the initial attempt.
+      document.addEventListener("click", playOnPageClick, true);
+      playMusic(true);
+    }
+
     music.addEventListener("play", () => {
+      hasPlayed = true;
       stopWaitingForClick();
       syncMusicToggle();
     });
@@ -124,7 +155,8 @@
     });
     musicToggle.addEventListener("click", () => {
       stopWaitingForClick();
-      if (!music.paused) {
+      pauseRequested = !music.paused;
+      if (pauseRequested) {
         music.pause();
         return;
       }
@@ -134,11 +166,25 @@
       if (music.error) music.load();
       playMusic();
     });
+    window.addEventListener("pagehide", () => {
+      try {
+        sessionStorage.setItem(playbackKey, JSON.stringify({
+          language,
+          time: music.currentTime,
+          paused: music.paused && (pauseRequested || hasPlayed),
+        }));
+      } catch {
+        // The language button still preserves the live audio without storage.
+      }
+    });
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted) return;
+      const playback = takePlayback();
+      if (playback) startPlayback(playback);
+    });
     syncMusicToggle();
     musicToggle.hidden = false;
-    // Catch a click even if the initial autoplay promise has not settled yet.
-    document.addEventListener("click", playOnFirstClick, true);
-    playMusic(true);
+    startPlayback(takePlayback());
   }
 
   const navigationSections = [...document.querySelectorAll("[data-nav-link], .header-contact")].map((link) => ({
@@ -205,7 +251,6 @@
   }
 
   if (homepages && translations.length) {
-    setLanguage(languageAtLocation());
     languageToggle.addEventListener("click", (event) => {
       const { current, readingEdge } = currentLocation();
       syncLanguageLink(current, readingEdge);
@@ -220,13 +265,13 @@
         historyUrl.searchParams.set("lang", nextLanguage);
         historyUrl.hash = destination.hash;
       }
+      event.preventDefault();
       try {
         window.history.pushState(null, "", historyUrl);
       } catch {
-        if (!filePreview) return;
+        // Keep the language switch in this document if the browser rejects the URL change.
       }
 
-      event.preventDefault();
       setLanguage(nextLanguage);
       if (anchor) window.scrollBy(0, anchor.getBoundingClientRect().top - anchorTop);
       const updated = currentLocation();
