@@ -13,6 +13,8 @@
   --dark-tile: #202125;
   --shell-width: 1160px;
   --gutter: clamp(24px, 5.8vw, 84px);
+  --music-size: 44px;
+  --music-right: max(16px, calc(env(safe-area-inset-right, 0px) + 10px));
   --section-space: clamp(64px, 7vw, 108px);
   --header-height: 60px;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -738,18 +740,41 @@ html:has(.transport-preview[open]) { overflow: hidden; }
   font-variant-numeric: tabular-nums;
 }
 
-.footer-music {
-  max-width: 21rem;
-  margin-block-start: 16px;
+.music-toggle {
+  position: fixed;
+  z-index: 2;
+  right: var(--music-right);
+  bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 10px));
+  display: grid;
+  place-items: center;
+  width: var(--music-size);
+  height: var(--music-size);
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--blue);
+  box-shadow: 0 2px 8px rgb(17 17 19 / 12%);
+  cursor: pointer;
+  touch-action: manipulation;
 }
 
-.footer-music h3 { margin-block-end: 6px; color: var(--muted); font-size: 13px; }
-.footer-music iframe {
-  display: block;
-  width: 100%;
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  background: var(--parchment);
+.music-toggle[aria-pressed="true"] {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--paper);
+}
+
+.music-toggle[aria-pressed="false"] .music-pause,
+.music-toggle[aria-pressed="true"] .music-note { display: none; }
+
+.music-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .footer-bottom {
@@ -759,6 +784,7 @@ html:has(.transport-preview[open]) { overflow: hidden; }
   gap: 8px 16px;
   margin-block-start: 24px;
   padding-top: 16px;
+  padding-inline-end: max(0px, calc(var(--music-right) + var(--music-size) + 10px - var(--gutter)));
   border-top: 1px solid #d4d4db;
   color: var(--muted);
   font-size: 13px;
