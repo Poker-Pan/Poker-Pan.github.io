@@ -20,8 +20,8 @@
   <meta property="og:image" content="https://poker-pan.github.io/assets/torus-cover.webp">
   <meta property="og:image:alt" content="蓝色环面相对两端的两个高斯点群">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/styles.css?v=2">
-  <script src="../assets/site.js?v=3" defer></script>
+  <link rel="stylesheet" href="../assets/styles.css?v=3">
+  <script src="../assets/site.js?v=4" defer></script>
   <script type="module" src="../assets/visitor-counter-entry.mjs"></script>
 </head>
 <body>
@@ -441,15 +441,24 @@
         </dl>
         <p class="visitor-status" role="status" data-visitor-status></p>
       </section>
-      <div class="footer-music">
-        <h3>背景音乐</h3>
-        <iframe data-music-player title="Radical Face — Welcome Home, Son (Remastered)" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F1940295875&amp;visual=false&amp;auto_play=false&amp;show_comments=false&amp;show_artwork=false&amp;color=%230066cc" height="114" loading="lazy" allow="autoplay; encrypted-media"></iframe>
-      </div>
       <div class="footer-bottom">
         <p>© 2026 潘建攻</p>
         <a href="#about"><span>返回顶部</span> <span class="arrow" aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>
+
+  <button class="music-toggle" type="button" data-music-toggle aria-label="背景音乐" aria-pressed="false" hidden>
+    <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <g class="music-note">
+        <path d="M9 18V5l11-2v13M9 9l11-2" />
+        <ellipse cx="6" cy="18" rx="3" ry="2" />
+        <ellipse cx="17" cy="16" rx="3" ry="2" />
+      </g>
+      <path class="music-pause" d="M9 5v14m6-14v14" />
+    </svg>
+  </button>
+  <audio src="../assets/welcome-home.mp3" data-background-music preload="none" loop></audio>
+  <p class="music-status" role="status" data-music-status></p>
 </body>
 </html>
