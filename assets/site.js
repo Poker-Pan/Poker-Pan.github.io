@@ -129,13 +129,13 @@
       }
     }
 
-    function rememberPlayback() {
+    function rememberPlayback(paused = music.paused && (pauseRequested || hasPlayed)) {
       lastSaved = performance.now();
       try {
         sessionStorage.setItem(playbackKey, JSON.stringify({
           language,
           time: music.currentTime,
-          paused: music.paused && (pauseRequested || hasPlayed),
+          paused,
         }));
       } catch {
         // The language button still preserves the live audio without storage.
@@ -145,10 +145,10 @@
     function startPlayback(playback) {
       if (playback) music.currentTime = playback.time;
       pauseRequested = playback?.paused === true;
+      if (playback) rememberPlayback(pauseRequested);
       if (pauseRequested) {
         stopWaitingForClick();
         music.pause();
-        rememberPlayback();
         return;
       }
 
@@ -190,7 +190,7 @@
       if (music.error) music.load();
       playMusic();
     });
-    window.addEventListener("pagehide", rememberPlayback);
+    window.addEventListener("pagehide", () => rememberPlayback());
     window.addEventListener("pageshow", (event) => {
       if (!event.persisted) return;
       const playback = takePlayback();
