@@ -14,6 +14,7 @@
   --shell-width: 1160px;
   --gutter: clamp(24px, 5.8vw, 84px);
   --music-size: 44px;
+  --music-width: var(--music-size);
   --music-right: max(16px, calc(env(safe-area-inset-right, 0px) + 10px));
   --section-space: clamp(64px, 7vw, 108px);
   --header-height: 60px;
@@ -740,14 +741,17 @@ html:has(.transport-preview[open]) { overflow: hidden; }
   font-variant-numeric: tabular-nums;
 }
 
+body:has(> .music-toggle[data-autoplay-blocked]) { --music-width: max(var(--music-size), 8.25rem); }
+
 .music-toggle {
   position: fixed;
   z-index: 2;
   right: var(--music-right);
   bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 10px));
-  display: grid;
-  place-items: center;
-  width: var(--music-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--music-width);
   height: var(--music-size);
   padding: 0;
   border: 1px solid var(--rule);
@@ -758,6 +762,16 @@ html:has(.transport-preview[open]) { overflow: hidden; }
   cursor: pointer;
   touch-action: manipulation;
 }
+
+.music-toggle[data-autoplay-blocked] {
+  gap: 7px;
+  padding-inline: 13px;
+  border-radius: 999px;
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.music-toggle:not([data-autoplay-blocked]) .music-play-label { display: none; }
 
 .music-toggle[aria-pressed="true"] {
   border-color: var(--blue);
@@ -784,7 +798,7 @@ html:has(.transport-preview[open]) { overflow: hidden; }
   gap: 8px 16px;
   margin-block-start: 24px;
   padding-top: 16px;
-  padding-inline-end: max(0px, calc(var(--music-right) + var(--music-size) + 10px - var(--gutter)));
+  padding-inline-end: max(0px, calc(var(--music-right) + var(--music-width) + 10px - var(--gutter)));
   border-top: 1px solid #d4d4db;
   color: var(--muted);
   font-size: 13px;

@@ -97,24 +97,57 @@
     let hasPlayed = false;
     let pauseRequested = false;
     let lastSaved = 0;
-    const stopWaitingForClick = () => document.removeEventListener("click", playOnPageClick, true);
+    let touchStart;
+    const touchListenerOptions = { capture: true, passive: true };
+    const stopWaitingForInteraction = () => {
+      document.removeEventListener("click", playOnPageInteraction, true);
+      document.removeEventListener("touchstart", rememberTouchStart, true);
+      document.removeEventListener("touchend", playOnTap, true);
+      touchStart = undefined;
+    };
     const syncMusicToggle = () => {
       musicToggle.setAttribute("aria-pressed", String(!music.paused && !music.error));
     };
+    const showMusicPlayLabel = (show) => {
+      musicToggle.toggleAttribute("data-autoplay-blocked", show);
+      if (show) musicToggle.setAttribute("aria-labelledby", "music-play-label");
+      else musicToggle.removeAttribute("aria-labelledby");
+    };
     const reportMusicError = () => {
-      stopWaitingForClick();
+      stopWaitingForInteraction();
+      showMusicPlayLabel(false);
       musicToggle.setAttribute("aria-pressed", "false");
       musicStatus.textContent = page.lang.startsWith("zh") ? "背景音乐暂时无法播放" : "Background music is temporarily unavailable.";
       musicToggle.title = musicStatus.textContent;
     };
     const playMusic = (automatic = false) => {
       music.play().catch((error) => {
-        if (error.name !== "AbortError" && !(automatic && error.name === "NotAllowedError")) reportMusicError();
+        if (error.name === "AbortError") return;
+        if (automatic && error.name === "NotAllowedError") {
+          if (music.paused && !pauseRequested) showMusicPlayLabel(true);
+          return;
+        }
+        reportMusicError();
       });
     };
-    function playOnPageClick(event) {
-      if (!event.isTrusted) return;
-      if (music.paused && !musicToggle.contains(event.target)) playMusic(true);
+    function playOnPageInteraction(event) {
+      if (event.isTrusted && music.paused && !pauseRequested && !musicToggle.contains(event.target)) {
+        playMusic(true);
+      }
+    }
+
+    function rememberTouchStart(event) {
+      touchStart = event.isTrusted && event.touches.length === 1 ? event.touches[0] : undefined;
+    }
+
+    function playOnTap(event) {
+      const start = touchStart;
+      const end = event.changedTouches[0];
+      touchStart = undefined;
+      if (!start || !end || event.touches.length || end.identifier !== start.identifier) return;
+      if (Math.hypot(end.clientX - start.clientX, end.clientY - start.clientY) > 10) return;
+
+      playOnPageInteraction(event);
     }
 
     function takePlayback() {
@@ -147,19 +180,23 @@
       pauseRequested = playback?.paused === true;
       if (playback) rememberPlayback(pauseRequested);
       if (pauseRequested) {
-        stopWaitingForClick();
+        stopWaitingForInteraction();
+        showMusicPlayLabel(false);
         music.pause();
         return;
       }
 
-      // Keep waiting if the browser declines a click as well as the initial attempt.
-      document.addEventListener("click", playOnPageClick, true);
+      // Mobile Safari may deliver a touch without a click on noninteractive content.
+      document.addEventListener("click", playOnPageInteraction, true);
+      document.addEventListener("touchstart", rememberTouchStart, touchListenerOptions);
+      document.addEventListener("touchend", playOnTap, touchListenerOptions);
       playMusic(true);
     }
 
     music.addEventListener("play", () => {
       hasPlayed = true;
-      stopWaitingForClick();
+      stopWaitingForInteraction();
+      showMusicPlayLabel(false);
       syncMusicToggle();
       rememberPlayback();
     });
@@ -177,7 +214,7 @@
       rememberPlayback();
     });
     musicToggle.addEventListener("click", () => {
-      stopWaitingForClick();
+      stopWaitingForInteraction();
       pauseRequested = !music.paused;
       if (pauseRequested) {
         music.pause();
