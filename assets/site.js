@@ -452,27 +452,6 @@
     syncCoverMotion();
   }
 
-  const transportPreview = document.querySelector(".transport-preview");
-  if (typeof transportPreview?.showModal === "function") {
-    const previewImage = transportPreview.querySelector("img");
-    const previewCaption = transportPreview.querySelector(".transport-preview-caption");
-
-    for (const link of document.querySelectorAll("[data-transport-image]")) {
-      link.setAttribute("aria-haspopup", "dialog");
-      link.addEventListener("click", (event) => {
-        if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-
-        event.preventDefault();
-        previewImage.src = link.href;
-        previewImage.alt = link.querySelector("img").alt;
-        const caption = link.nextElementSibling;
-        previewCaption.replaceChildren(...Array.from(caption.children, (part) => part.cloneNode(true)));
-        link.focus({ preventScroll: true });
-        transportPreview.showModal();
-      });
-    }
-  }
-
   function revealDisclosureTarget(hash) {
     const target = document.getElementById(hash.slice(1));
     const disclosure = target?.closest(".section-disclosure:not([open])");
