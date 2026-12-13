@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="潘建攻，新疆大学讲师、硕士生导师。研究方向包括最优传输、科学机器学习和偏微分方程数值方法。" data-en="{&quot;content&quot;: &quot;Jiangong Pan, lecturer and master’s supervisor at Xinjiang University. Research in optimal transport, scientific machine learning, and numerical methods for PDEs.&quot;}">
   <meta name="theme-color" content="#111113">
+  <meta name="visitor-counter-endpoint" content="https://academic-visitor-counter.academic-visitor-counter.workers.dev">
   <title data-en="{&quot;text&quot;: &quot;Jiangong Pan | Academic Homepage&quot;}">潘建攻 | 个人学术主页</title>
   <link rel="canonical" href="https://poker-pan.github.io/zh/" data-en="{&quot;href&quot;: &quot;https://poker-pan.github.io/&quot;}">
   <link rel="alternate" hreflang="en" href="https://poker-pan.github.io/">
@@ -21,7 +22,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/styles.css?v=7">
   <script src="../assets/site.js?v=11" defer></script>
-  <script defer src="https://cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.min.js"></script>
+  <script type="module" src="../assets/visitor-counter-entry.mjs"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-en="{&quot;text&quot;: &quot;Skip to content&quot;}">跳至正文</a>
@@ -432,17 +433,18 @@
           <a href="https://github.com/Poker-Pan">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
         </nav>
       </div>
-      <section class="footer-traffic" aria-label="访客统计" data-en="{&quot;aria-label&quot;: &quot;Visitor statistics&quot;}">
+      <section class="footer-traffic" aria-label="访问统计" data-visitor-counts hidden data-en="{&quot;aria-label&quot;: &quot;Visitor statistics&quot;}">
         <dl class="visitor-counts">
           <div>
-            <dt data-en="{&quot;text&quot;: &quot;Total visitors&quot;}">累计访客</dt>
-            <dd id="busuanzi_site_uv" aria-live="polite">—</dd>
+            <dt data-en="{&quot;text&quot;: &quot;Total visits&quot;}">累计访问量</dt>
+            <dd data-visitor-total>—</dd>
           </div>
           <div>
-            <dt data-en="{&quot;text&quot;: &quot;Visitors today&quot;}">今日访客</dt>
-            <dd id="busuanzi_today_uv" aria-live="polite">—</dd>
+            <dt data-en="{&quot;text&quot;: &quot;Visits today&quot;}">今日访问量</dt>
+            <dd data-visitor-today>—</dd>
           </div>
         </dl>
+        <p class="visitor-status" role="status" data-visitor-status></p>
       </section>
       <div class="footer-bottom">
         <p data-en="{&quot;text&quot;: &quot;© 2026 Jiangong Pan&quot;}">© 2026 潘建攻</p>
