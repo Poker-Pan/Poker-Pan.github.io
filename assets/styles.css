@@ -379,6 +379,24 @@ img { display: block; max-width: 100%; }
 
 .research-subsection p { max-width: 70ch; }
 
+.project-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-list li + li {
+  margin-block-start: 14px;
+  padding-block-start: 14px;
+  border-block-start: 1px solid var(--rule);
+}
+
+.project-list h4 {
+  margin: 0 0 4px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
 .student-links,
 .cv-links,
 .course-links,
