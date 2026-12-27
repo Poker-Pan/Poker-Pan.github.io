@@ -19,7 +19,7 @@
   <meta property="og:image" content="https://poker-pan.github.io/assets/torus-cover.webp">
   <meta property="og:image:alt" content="Two Gaussian particle clouds at opposite ends of a blue torus" data-zh="蓝色环面相对两端的两个高斯点群">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./assets/styles.css?v=8">
+  <link rel="stylesheet" href="./assets/styles.css?v=9">
   <script src="./assets/site.js?v=11" defer></script>
   <script type="module" src="./assets/visitor-counter-entry.mjs"></script>
 </head>
@@ -109,29 +109,39 @@
         </ul>
         <section class="research-subsection" id="projects" tabindex="-1" aria-labelledby="projects-title">
           <h3 id="projects-title" data-zh="科研项目">Research projects</h3>
-          <!-- 主持项目优先，同一角色内按开始日期倒序排列。 -->
-          <ul class="project-list" role="list">
-            <li>
-              <h4 data-zh="曲面非平衡最优输运问题的深度学习算法">Deep learning algorithms for unbalanced optimal transport on surfaces</h4>
-              <p data-zh="主持 · 联合基金 · 40 万元">Principal investigator · Joint Fund · CNY 400,000</p>
-              <p><time datetime="2027-01-01" data-zh="2027.1.1">1 Jan 2027</time> – <time datetime="2029-12-31" data-zh="2029.12.31">31 Dec 2029</time> · NSFC.U26A7001</p>
-            </li>
-            <li>
-              <h4 data-zh="多物理场耦合问题的保结构数值方法与高效求解专题讲习班">Workshop on structure-preserving numerical methods and efficient solvers for coupled multiphysics problems</h4>
-              <p data-zh="参与（负责人苏海燕） · 专项项目 · 10 万元">Participant (led by Haiyan Su) · Special Project · CNY 100,000</p>
-              <p><time datetime="2027-01-01" data-zh="2027.1.1">1 Jan 2027</time> – <time datetime="2027-07-01" data-zh="2027.7.1">1 Jul 2027</time></p>
-            </li>
-            <li>
-              <h4 data-zh="面向科学工程计算的深度学习方法专题讲习班">Workshop on deep learning methods for scientific and engineering computing</h4>
-              <p data-zh="参与（负责人冯新龙） · 专项项目 · 15 万元">Participant (led by Xinlong Feng) · Special Project · CNY 150,000</p>
-              <p><time datetime="2026-08-01" data-zh="2026.8.1">1 Aug 2026</time> – <time datetime="2026-12-31" data-zh="2026.12.31">31 Dec 2026</time> · NSFC.12642004</p>
-            </li>
-            <li>
-              <h4 data-zh="曲面上梯度流模型的高效数值方法研究">Efficient numerical methods for gradient flow models on surfaces</h4>
-              <p data-zh="参与 · 面上项目 · 52 万元">Participant · General Program · CNY 520,000</p>
-              <p><time datetime="2021-01-01" data-zh="2021.1.1">1 Jan 2021</time> – <time datetime="2024-12-31" data-zh="2024.12.31">31 Dec 2024</time> · NSFC.12071406</p>
-            </li>
-          </ul>
+          <div>
+            <!-- 主持项目优先，同一角色内按开始日期倒序排列。前三项直接展示。 -->
+            <ul class="project-list" role="list">
+              <li>
+                <h4 data-zh="曲面非平衡最优输运问题的深度学习算法">Deep learning algorithms for unbalanced optimal transport on surfaces</h4>
+                <p data-zh="主持 · 联合基金 · 40 万元">Principal investigator · Joint Fund · CNY 400,000</p>
+                <p><time datetime="2027-01-01" data-zh="2027.1.1">1 Jan 2027</time> – <time datetime="2029-12-31" data-zh="2029.12.31">31 Dec 2029</time> · NSFC.U26A7001</p>
+              </li>
+              <li>
+                <h4 data-zh="多物理场耦合问题的保结构数值方法与高效求解专题讲习班">Workshop on structure-preserving numerical methods and efficient solvers for coupled multiphysics problems</h4>
+                <p data-zh="参与 · 专项项目 · 10 万元">Participant · Special Project · CNY 100,000</p>
+                <p><time datetime="2027-01-01" data-zh="2027.1.1">1 Jan 2027</time> – <time datetime="2027-07-01" data-zh="2027.7.1">1 Jul 2027</time></p>
+              </li>
+              <li>
+                <h4 data-zh="面向科学工程计算的深度学习方法专题讲习班">Workshop on deep learning methods for scientific and engineering computing</h4>
+                <p data-zh="参与 · 专项项目 · 15 万元">Participant · Special Project · CNY 150,000</p>
+                <p><time datetime="2026-08-01" data-zh="2026.8.1">1 Aug 2026</time> – <time datetime="2026-12-31" data-zh="2026.12.31">31 Dec 2026</time> · NSFC.12642004</p>
+              </li>
+            </ul>
+            <details class="section-disclosure">
+              <summary>
+                <span class="disclosure-expand" data-zh="展开其他项目">Show other projects</span>
+                <span class="disclosure-collapse" data-zh="收起其他项目">Hide other projects</span>
+              </summary>
+              <ul class="project-list" role="list">
+                <li>
+                  <h4 data-zh="曲面上梯度流模型的高效数值方法研究">Efficient numerical methods for gradient flow models on surfaces</h4>
+                  <p data-zh="参与 · 面上项目 · 52 万元">Participant · General Program · CNY 520,000</p>
+                  <p><time datetime="2021-01-01" data-zh="2021.1.1">1 Jan 2021</time> – <time datetime="2024-12-31" data-zh="2024.12.31">31 Dec 2024</time> · NSFC.12071406</p>
+                </li>
+              </ul>
+            </details>
+          </div>
         </section>
         <section class="research-subsection" id="supervision" tabindex="-1" aria-labelledby="student-inquiries-title">
           <h3 id="student-inquiries-title" data-zh="硕士生指导">Master’s supervision</h3>

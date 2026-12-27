@@ -397,6 +397,8 @@ img { display: block; max-width: 100%; }
   line-height: 1.3;
 }
 
+.project-list + .section-disclosure { margin-block-start: 14px; }
+
 .student-links,
 .cv-links,
 .course-links,
